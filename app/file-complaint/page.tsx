@@ -1,29 +1,66 @@
 "use client";
-import { useState } from "react";
 
-export default function filecomplaint() {
+import { useState } from "react";
+import PageIntro from "@/components/ui/PageIntro";
+import Card from "@/components/ui/Card";
+import Field from "@/components/ui/Field";
+import Button from "@/components/ui/Button";
+import Alert from "@/components/ui/Alert";
+import { useSubmitState } from "@/hooks/useSubmitState";
+
+export default function FileComplaint() {
   const [company, setCompany] = useState("");
   const [location, setLocation] = useState("");
   const [reason, setReason] = useState("");
+  const { status, setStatus } = useSubmitState();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await fetch("/api/send-complaint", {
-      method: "POST",
-      body: JSON.stringify({ company, location, reason }),
-    });
-    alert("Complaint submitted!");
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/send-complaint", {
+        method: "POST",
+        body: JSON.stringify({ company, location, reason }),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      setStatus("success");
+      setCompany("");
+      setLocation("");
+      setReason("");
+    } catch (error) {
+      console.error("Failed to submit complaint:", error);
+      setStatus("error");
+    }
   };
 
   return (
-    <main className="min-h-screen bg-gray-900 text-white px-6 py-16 flex flex-col items-center">
-      <h1 className="text-4xl font-bold mb-8">File a Complaint</h1>
-      <form onSubmit={handleSubmit} className="w-full max-w-md flex flex-col gap-4">
-        <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company Name" className="p-3 rounded bg-gray-800 text-white border border-gray-700" required />
-        <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Location" className="p-3 rounded bg-gray-800 text-white border border-gray-700" required />
-        <textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason for Complaint" rows={5} className="p-3 rounded bg-gray-800 text-white border border-gray-700" required />
-        <button type="submit" className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded">Submit Complaint</button>
-      </form>
+    <main className="flex-1 w-full flex flex-col items-center px-6 py-16">
+      <PageIntro
+        title="File a Complaint"
+        description="Tell us what happened and we'll follow up with you directly."
+      />
+
+      <Card className="max-w-md">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          {status === "success" && <Alert variant="success">Complaint submitted! We'll be in touch.</Alert>}
+          {status === "error" && <Alert variant="error">Something went wrong. Please try again.</Alert>}
+
+          <Field label="Company Name" value={company} onChange={(e) => setCompany(e.target.value)} required />
+          <Field label="Location" value={location} onChange={(e) => setLocation(e.target.value)} required />
+          <Field
+            label="Reason for Complaint"
+            multiline
+            rows={5}
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            required
+          />
+
+          <Button type="submit" fullWidth disabled={status === "loading"}>
+            {status === "loading" ? "Submitting..." : "Submit Complaint"}
+          </Button>
+        </form>
+      </Card>
     </main>
   );
 }

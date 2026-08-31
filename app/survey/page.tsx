@@ -1,97 +1,94 @@
 "use client";
-import { useState } from "react";
 
-const serviceOptions = [
-  "B2P",
-  "Fiber",
-  "TDD",
-  "All",
-  "Both B2P & Fiber",
-  "Both TDD & P2P",
-];
+import { useState } from "react";
+import PageIntro from "@/components/ui/PageIntro";
+import Card from "@/components/ui/Card";
+import Field from "@/components/ui/Field";
+import Button from "@/components/ui/Button";
+import Alert from "@/components/ui/Alert";
+import ChipToggle from "@/components/ui/ChipToggle";
+import { useSubmitState } from "@/hooks/useSubmitState";
+
+const serviceOptions = ["B2P", "Fiber", "TDD", "All", "Both B2P & Fiber", "Both TDD & P2P"];
 
 export default function Survey() {
   const [serviceType, setServiceType] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [address, setAddress] = useState("");
   const [telNo, setTelNo] = useState("");
+  const { status, setStatus } = useSubmitState();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!serviceType) {
-      alert("Please select a service type.");
+      setStatus("error");
       return;
     }
-    await fetch("/api/send-survey", {
-      method: "POST",
-      body: JSON.stringify({ serviceType, customerName, address, telNo }),
-    });
-    alert("Survey submitted!");
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/send-survey", {
+        method: "POST",
+        body: JSON.stringify({ serviceType, customerName, address, telNo }),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      setStatus("success");
+      setServiceType("");
+      setCustomerName("");
+      setAddress("");
+      setTelNo("");
+    } catch (error) {
+      console.error("Failed to submit survey:", error);
+      setStatus("error");
+    }
   };
 
   return (
-    <main className="min-h-screen bg-gray-900 text-white px-6 py-16 flex flex-col items-center">
-      <h1 className="text-4xl font-bold mb-4">ISP Internet Survey</h1>
-      <p className="text-gray-300 mb-8 max-w-md text-center">
-        Tell us about the service you're interested in.
-      </p>
+    <main className="flex-1 w-full flex flex-col items-center px-6 py-16">
+      <PageIntro title="ISP Internet Survey" description="Tell us about the service you're interested in." />
 
-      <form onSubmit={handleSubmit} className="w-full max-w-md flex flex-col gap-6">
-        <div className="flex flex-col gap-1">
-          <span>Service Type</span>
-          <div className="flex flex-wrap gap-2">
-            {serviceOptions.map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => setServiceType(option)}
-                className={`px-4 py-2 rounded border ${
-                  serviceType === option
-                    ? "bg-orange-500 border-orange-500 text-white"
-                    : "bg-gray-800 border-gray-700 text-gray-300 hover:border-orange-400"
-                }`}
-              >
-                {option}
-              </button>
-            ))}
+      <Card className="max-w-md">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+          {status === "success" && <Alert variant="success">Survey submitted! Thank you.</Alert>}
+          {status === "error" && (
+            <Alert variant="error">
+              {serviceType ? "Something went wrong. Please try again." : "Please select a service type."}
+            </Alert>
+          )}
+
+          <div className="flex flex-col gap-2 text-left">
+            <span className="text-sm text-gray-300">Service Type</span>
+            <div className="flex flex-wrap gap-2">
+              {serviceOptions.map((option) => (
+                <ChipToggle
+                  key={option}
+                  label={option}
+                  selected={serviceType === option}
+                  onSelect={() => setServiceType(option)}
+                />
+              ))}
+            </div>
           </div>
-        </div>
 
-        <label className="flex flex-col gap-1">
-          Customer Name
-          <input
+          <Field
+            label="Customer Name"
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
-            className="p-3 rounded bg-gray-800 text-white border border-gray-700"
             required
           />
-        </label>
-
-        <label className="flex flex-col gap-1">
-          Address
-          <input
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            className="p-3 rounded bg-gray-800 text-white border border-gray-700"
-            required
-          />
-        </label>
-
-        <label className="flex flex-col gap-1">
-          Telephone Number
-          <input
+          <Field label="Address" value={address} onChange={(e) => setAddress(e.target.value)} required />
+          <Field
+            label="Telephone Number"
+            type="tel"
             value={telNo}
             onChange={(e) => setTelNo(e.target.value)}
-            type="tel"
-            className="p-3 rounded bg-gray-800 text-white border border-gray-700"
             required
           />
-        </label>
 
-        <button type="submit" className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded">
-          Submit Survey
-        </button>
-      </form>
+          <Button type="submit" fullWidth disabled={status === "loading"}>
+            {status === "loading" ? "Submitting..." : "Submit Survey"}
+          </Button>
+        </form>
+      </Card>
     </main>
   );
 }

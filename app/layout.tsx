@@ -10,43 +10,46 @@ export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>)
+{
   return (
-    <html lang="en">
-      <body className="min-h-screen flex flex-col">
+   <html lang="en">
+   <body className="min-h-screen flex flex-col">
         
          <nav
                 className="flex items-left gap-2 bg-gray-800">
                <img src="logo.png" alt="Orange Logo" className="h-18 w-auto" /> 
             <div
            className="flex justify-end gap-6 p-4  text-white">
-              <a href="/" className="hover:text-blue-300">
-              
-              <button className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
+
+              <a href="/"
+               className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
                 Home
-              </button>
               </a>
-            <button className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
-                
-                < a href="file-complaint">
-                <button className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
-                File Complaint
-              </button>
+            
+                < a href="/file-complaint"
+                 className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
+                  File Complaint
                 </a>
-              </button>
-              
-              <button 
-              className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
+                <a
+                href="/track-status"
+            
+                className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
                 Track Status
-              </button>
-              <button className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
+                </a>
+
+                <a href="/contact-support"
+                 className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
                 Contact Support
-              </button>
+                 </a>
               
-                 < a href="Report-History">
-                 <button className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
+                  <a href="/report-history"
+                  className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
                  Report History
-              </button>
+                 </a>
+                  <a href="/about"
+                  className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
+                 About Us
                  </a>
               </div>
             </nav>
@@ -58,7 +61,7 @@ export default function RootLayout({
           <p>© 2026 ISP Complaint System. All rights reserved.</p>
           
         </footer>
-      </body>
-    </html>
-  );
-}
+  </body>
+  </html>
+         );
+        }

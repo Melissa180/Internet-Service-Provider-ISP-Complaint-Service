@@ -5,7 +5,7 @@ export default function ReportHistory() {
 
       <form className="w-full max-w-md flex flex-col gap-4">
         <label className="flex flex-col gap-1">
-          Company Name
+          
           <input
             type="text"
             name="company"
@@ -43,3 +43,4 @@ export default function ReportHistory() {
       </form>
     </main>
   );
+}

@@ -9,7 +9,7 @@ export async function POST(request: Request) {
 
     const result = await resend.emails.send({
       from: "onboarding@resend.dev",
-      to: "melissayyeanay@gmail.com",
+      to: "melissayeanay@gmail.com",
       subject: "New ISP Complaint",
       text: `Company: ${company}\nLocation: ${location}\nReason: ${reason}`,
     });

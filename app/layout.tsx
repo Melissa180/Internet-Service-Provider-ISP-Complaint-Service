@@ -51,6 +51,10 @@ export default function RootLayout({
                   className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
                  About Us
                  </a>
+                 <a href="/survey"
+                  className="orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded">
+                 Survey
+                 </a>
               </div>
             </nav>
 

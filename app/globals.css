@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+:root {
+  /* Exact color sampled from public/logo.png — the Orange brand orange */
+  --brand-orange: #ff7900;
+  --brand-orange-dark: #d96700;
+}
+
 body {
   font-family: var(--font-inter-tight), Arial, Helvetica, sans-serif;
   background-color: white;

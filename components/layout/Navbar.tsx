@@ -45,7 +45,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            <LinkButton href="/file-complaint" shape="pill" size="sm" className="hidden sm:inline-flex rounded-none">
+            <LinkButton href="/file-complaint" size="sm" className="hidden sm:inline-flex">
               File Complaint
             </LinkButton>
 

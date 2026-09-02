@@ -34,7 +34,7 @@ export default function Footer() {
         <div className="relative z-10 w-full px-6 sm:px-12 lg:px-20 py-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
           <div className="max-w-xl flex flex-col gap-4">
             <p className="text-gray-300 text-sm">Stay Connected</p>
-            <h2 className="text-4xl sm:text-5xl font-bold text-white leading-tight">
+            <h2 className="text-4xl sm:text-5xl font-base text-white leading-tight">
               Stay online, without the downtime.
             </h2>
             <p className="text-gray-300 text-sm sm:text-base">
@@ -83,7 +83,7 @@ export default function Footer() {
 
         <div className="flex items-center gap-3 shrink-0">
           <LinkButton href="/file-complaint" className="uppercase tracking-wide text-sm">
-            File a Complaint <ArrowIcon />
+            File a Complaint
           </LinkButton>
           <LinkButton href="/contact-support" variant="dark" className="uppercase tracking-wide text-sm">
             Contact Support <ArrowIcon />

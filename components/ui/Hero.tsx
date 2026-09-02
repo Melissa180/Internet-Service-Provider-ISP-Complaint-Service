@@ -36,7 +36,7 @@ export default function Hero({
           {eyebrow && (
             <p className="text-white text-xs sm:text-sm font-bold tracking-[0.2em] uppercase">{eyebrow}</p>
           )}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">{title}</h1>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-base text-white leading-tight">{title}</h1>
           {description && <p className="text-gray-300 text-base sm:text-lg">{description}</p>}
           {children}
         </div>

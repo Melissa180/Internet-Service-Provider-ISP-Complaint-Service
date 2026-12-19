@@ -69,7 +69,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-white/10 bg-gray-900/95 backdrop-blur-md shadow-lg shadow-black/40 px-3 py-3 flex flex-col gap-1">
+        <nav className="lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-white/10 bg-black/95 backdrop-blur-md shadow-lg shadow-black/40 px-3 py-3 flex flex-col gap-1">
           {mobileLinks.map(({ href, label }) => (
             <Link key={href} href={href} className={linkClasses(pathname === href)} onClick={() => setOpen(false)}>
               {label}

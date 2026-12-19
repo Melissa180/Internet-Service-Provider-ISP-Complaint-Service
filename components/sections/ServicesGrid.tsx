@@ -54,7 +54,7 @@ export default function ServicesGrid() {
             <Link
               key={href}
               href={href}
-              className={`group border border-gray-800 bg-gray-900/60 hover:border-[var(--brand-orange)] transition-colors p-8 flex flex-col ${
+              className={`group border border-neutral-800 bg-neutral-950/90 hover:border-[var(--brand-orange)] transition-colors p-8 flex flex-col ${
                 featured ? "lg:row-span-2 justify-between" : "justify-start gap-4"
               }`}
             >

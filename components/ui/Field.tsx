@@ -3,7 +3,7 @@
 import { InputHTMLAttributes, TextareaHTMLAttributes, useId } from "react";
 
 const fieldClasses =
-  "w-full p-3 rounded bg-gray-800 text-white border border-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500";
+  "w-full p-3 rounded bg-neutral-950 text-white border border-neutral-700 focus:outline-none focus:ring-2 focus:ring-orange-500";
 
 type InputFieldProps = {
   label: string;

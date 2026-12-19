@@ -26,7 +26,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-gray-900 py-20">
+    <section className="bg-black py-20">
       <Container className="max-w-3xl">
         <div className="text-center mb-12">
           <p className="text-orange-500 text-sm font-bold tracking-[0.2em] uppercase mb-3">FAQ</p>
@@ -41,7 +41,7 @@ export default function FAQ() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(open ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-white font-semibold bg-gray-800/60 hover:bg-gray-800 transition-colors"
+                  className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-white font-semibold bg-neutral-950/90 hover:bg-neutral-900 transition-colors"
                   aria-expanded={open}
                 >
                   {q}
@@ -49,7 +49,7 @@ export default function FAQ() {
                     +
                   </span>
                 </button>
-                {open && <div className="px-5 py-4 text-gray-300 text-sm bg-gray-800/30">{a}</div>}
+                {open && <div className="px-5 py-4 text-gray-300 text-sm bg-neutral-950/60">{a}</div>}
               </div>
             );
           })}

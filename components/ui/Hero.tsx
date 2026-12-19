@@ -23,7 +23,7 @@ export default function Hero({
 
   return (
     <section
-      className={`relative -mt-24 ${minHeight} flex items-center bg-gray-900`}
+      className={`relative -mt-24 ${minHeight} flex items-center bg-black`}
       style={{
         backgroundImage: `url('${backgroundImage}')`,
         backgroundSize: "cover",

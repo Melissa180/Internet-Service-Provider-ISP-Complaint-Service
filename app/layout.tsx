@@ -21,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${interTight.variable} min-h-screen flex flex-col bg-gray-900 text-white antialiased`}>
+      <body className={`${interTight.variable} min-h-screen flex flex-col bg-black text-white antialiased`}>
         <Navbar />
         <div className="flex-1 flex flex-col pt-24">{children}</div>
         <Footer />
@@ -29,3 +29,4 @@ export default function RootLayout({
     </html>
   );
 }
+  
